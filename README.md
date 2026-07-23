@@ -7,7 +7,7 @@ En ligne : https://simonvivianmakondo.github.io/
 ## Contenu
 
 - `index.html` — le site entier : HTML, CSS et JavaScript dans un seul fichier, aucune dépendance externe.
-- `cv-simon-makondo.pdf` — à déposer ici pour activer le bouton « Télécharger le CV ».
+- `media/` — les photos (cockpit, carte STM32, trace d'ordonnancement).
 
 ## Modifier le site
 
