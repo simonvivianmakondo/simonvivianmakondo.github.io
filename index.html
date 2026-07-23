@@ -3,11 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Simon Vivian Makondo, etudiant ingenieur en Genie Informatique a l'UTC de Compiegne. Recherche une alternance de 24 mois des septembre 2026 en systemes embarques et temps reel.">
+<meta name="description" content="Simon Vivian Makondo, etudiant ingenieur en Genie Informatique a l'UTC de Compiegne. Systemes embarques, temps reel, traitement du signal et passion de l'aeronautique.">
 <meta name="author" content="Simon Vivian Makondo">
 <meta name="theme-color" content="#070B0C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Simon Vivian Makondo">
+<meta property="og:description" content="Simon Vivian Makondo, etudiant ingenieur en Genie Informatique a l'UTC de Compiegne. Systemes embarques, temps reel, traitement du signal et passion de l'aeronautique.">
+<meta property="og:image" content="https://simonvivianmakondo.github.io/media/sim-a320-pilotage.jpg">
+<meta property="og:url" content="https://simonvivianmakondo.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23070B0C%22/%3E%3Crect x=%224%22 y=%226%22 width=%2210%22 height=%226%22 fill=%22%23FF3EA8%22/%3E%3Crect x=%2216%22 y=%2214%22 width=%228%22 height=%226%22 fill=%22%232FC0E8%22/%3E%3Crect x=%226%22 y=%2222%22 width=%2214%22 height=%226%22 fill=%22%2334E08C%22/%3E%3C/svg%3E">
-<title>Simon Vivian Makondo — Génie Informatique, systèmes embarqués & temps réel</title>
+<title>Simon Vivian Makondo — Génie Informatique, systèmes embarqués & aéronautique</title>
 
 <style>
   :root {
@@ -206,6 +211,21 @@
   }
   .scope-foot b { font-weight: 700; }
 
+  /* ============ PHOTOS ============ */
+  .hero-grid { display: grid; gap: clamp(1.8rem, 4vw, 3.2rem); grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.1fr .9fr; } }
+
+  .shot { margin: 0; border: 1px solid var(--rule); background: var(--panel); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption {
+    padding: .55rem .8rem; border-top: 1px solid var(--rule);
+    font-family: var(--f-display); font-size: .68rem; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--ink-faint);
+  }
+  .shots { display: grid; gap: 1rem; grid-template-columns: 1fr; grid-column: 1 / -1; }
+  @media (min-width: 700px) { .shots { grid-template-columns: repeat(3, 1fr); } }
+  .shots .shot img { aspect-ratio: 4 / 3; object-fit: cover; object-position: center 45%; }
+
   /* ============ SECTIONS ============ */
   section { position: relative; z-index: 1; }
   .band { padding-block: clamp(3rem, 8vw, 6rem); border-top: 1px solid var(--rule); }
@@ -321,7 +341,8 @@
     <nav class="modes" aria-label="Sections">
       <a class="mode" href="#profil">Profil</a>
       <a class="mode" href="#competences">Compétences</a>
-      <a class="mode" href="#projets">Projets</a>
+      <a class="mode" href="#projets">Travaux</a>
+      <a class="mode" href="#aviation">Aviation</a>
       <a class="mode" href="#parcours">Parcours</a>
       <a class="mode" href="#contact">Contact</a>
     </nav>
@@ -331,33 +352,42 @@
 
 <main>
   <section class="hero wrap" id="top">
-    <p class="eyebrow">Simon Vivian Makondo — Compiègne</p>
-    <h1>Je travaille là où le logiciel touche <em>le matériel</em>.</h1>
-    <p class="lede">
-      Étudiant ingénieur en <strong>Génie Informatique à l'UTC</strong>.
-      Je cherche une <strong>alternance de 24 mois dès septembre 2026</strong> en systèmes
-      embarqués et temps réel : programmation bas niveau en C bare-metal, assembleur ARM,
-      noyaux et RTOS, VHDL et FPGA.
-    </p>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Simon Vivian Makondo — Compiègne</p>
+        <h1>Je travaille là où le logiciel touche <em>le matériel</em>.</h1>
+        <p class="lede">
+          Étudiant ingénieur en <strong>Génie Informatique à l'UTC</strong>.
+          J'écris du code au plus près de la machine — noyaux temps réel, bare-metal sur ARM,
+          traitement du signal — et je passe le reste de mon temps dans des cockpits.
+          Les deux mondes se répondent : <strong>un avion, c'est de l'embarqué avec des gens dedans.</strong>
+        </p>
 
-    <div class="cta-row">
-      <a class="btn btn-primary" href="#projets">Voir les projets</a>
-      <a class="btn" href="mailto:smakondo@etu.utc.fr">Me contacter</a>
-      <a class="btn" href="cv-simon-makondo.pdf" download>Télécharger le CV</a>
-      <a class="btn" href="https://github.com/simonvivianmakondo/" target="_blank" rel="noopener">GitHub</a>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#projets">Voir mes travaux</a>
+          <a class="btn" href="#aviation">Ma passion</a>
+          <a class="btn" href="https://github.com/simonvivianmakondo/" target="_blank" rel="noopener">GitHub</a>
+        </div>
+
+        <dl class="strip">
+          <div><dt>Formation</dt><dd>Génie Informatique</dd></div>
+          <div><dt>École</dt><dd>UTC Compiègne</dd></div>
+          <div><dt>Terrain</dt><dd>Embarqué, temps réel</dd></div>
+          <div><dt>Passion</dt><dd>Aéronautique</dd></div>
+        </dl>
+      </div>
+
+      <figure class="shot">
+        <img src="media/sim-a320-pilotage.jpg" width="1280" height="1707"
+             alt="Simon Makondo aux commandes d'un simulateur de cockpit A320, main sur le sidestick, ciel de crépuscule dans les vitres.">
+        <figcaption>Simulateur A320 · aux commandes</figcaption>
+      </figure>
     </div>
-
-    <dl class="strip">
-      <div><dt>Recherche</dt><dd>Alternance 24 mois</dd></div>
-      <div><dt>Début</dt><dd>Sept. 2026</dd></div>
-      <div><dt>Domaine</dt><dd>Embarqué / temps réel</dd></div>
-      <div><dt>Mobilité</dt><dd>Permis B</dd></div>
-    </dl>
 
     <figure class="scope" style="margin:0">
       <figcaption class="scope-head">
         <span>Ordonnancement préemptif à priorités fixes</span>
-        <span>3 tâches périodiques · tick 1 ms</span>
+        <span>3 tâches périodiques · tick 1 ms · simulé dans le navigateur</span>
       </figcaption>
       <canvas id="sched" width="1200" height="360" role="img"
         aria-label="Chronogramme d'ordonnancement : trois tâches périodiques T1, T2 et T3 s'exécutent et se préemptent selon leurs priorités, avec les instants d'activation marqués par des flèches."></canvas>
@@ -487,6 +517,23 @@
             <div><dt>Écrit</dt><dd>C bare-metal</dd></div>
             <div><dt>Cœur</dt><dd>Ordonnanceur préemptif</dd></div>
           </dl>
+          <div class="shots">
+            <figure class="shot">
+              <img src="media/noyau-trace-ordonnancement.jpg" width="480" height="640" loading="lazy"
+                   alt="Terminal de débogage affichant « Noyau préemptif » puis une trace colorée des commutations de tâches.">
+              <figcaption>Trace réelle des commutations</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="media/stm32h7-carte.jpg" width="480" height="640" loading="lazy"
+                   alt="Carte de développement STM32 tenue en main, avec son écran tactile.">
+              <figcaption>La cible : STM32H7</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="media/renode-cortex-m.jpg" width="787" height="621" loading="lazy"
+                   alt="Fenêtre Renode chargeant un script de débogage et démarrant un serveur GDB sur le port 3333.">
+              <figcaption>Émulation Renode · GDB</figcaption>
+            </figure>
+          </div>
         </article>
 
         <article class="job reveal">
@@ -626,6 +673,49 @@
     </div>
   </section>
 
+  <section class="band" id="aviation">
+    <div class="wrap">
+      <div class="sec-head"><span class="tag">Passion</span><h2>L'aéronautique, d'abord</h2><span class="fill"></span></div>
+      <div class="two">
+        <div class="prose">
+          <p>
+            L'aviation est arrivée avant l'informatique. Longtemps avant. Ce qui me fascine
+            dans un cockpit, ce n'est pas le décollage — c'est la <strong>densité</strong> :
+            des centaines de commandes, des écrans qui ne mentent jamais, des procédures écrites
+            au mot près, et derrière tout ça des calculateurs qui doivent répondre en quelques
+            millisecondes, à chaque fois, sans exception.
+          </p>
+          <p>
+            C'est exactement ce qui m'a mené vers l'embarqué. Un avion, c'est un système temps
+            réel avec des passagers à bord — <strong>la contrainte d'échéance y a un nom : la sécurité.</strong>
+            Quand j'écris un ordonnanceur ou que je mesure une latence sous charge, je travaille
+            sur la même question, en plus petit.
+          </p>
+          <p>
+            Je vole en simulateur, et je code autour. J'ai coordonné pendant plusieurs années
+            la technique et les événements d'<strong>Africa Fly Simulation</strong>, une communauté
+            internationale de plus de cent pilotes virtuels. J'ai aussi passé un stage
+            d'immersion chez <strong>Cameroon Airlines Corporation</strong>, à Yaoundé, à observer
+            les procédures techniques au sol et les systèmes embarqués côté avion.
+          </p>
+          <p>
+            Et puis le simulateur est devenu un terrain de développement à part entière :
+            j'ai construit des <strong>écrans de divertissement interactifs</strong> pour la cabine
+            d'un A350 dans Microsoft Flight Simulator, et un outil qui <strong>extrait les écrans
+            du cockpit</strong> — ND, PFD, ECAM — pour les diffuser vers un navigateur, sur un
+            second écran ou une tablette. Deux projets nés d'une frustration de pilote virtuel,
+            résolus en écrivant du code.
+          </p>
+        </div>
+        <figure class="shot">
+          <img src="media/sim-a320-planche.jpg" width="1280" height="1707" loading="lazy"
+               alt="Planche de bord d'un simulateur A320 de nuit : PFD, ND et FCU allumés, vue sur un ciel bleu profond.">
+          <figcaption>PFD, ND, FCU · l'atelier préféré</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <section class="band" id="parcours">
     <div class="wrap">
       <div class="sec-head"><span class="tag">Parcours</span><h2>Formation & expériences</h2><span class="fill"></span></div>
@@ -661,19 +751,14 @@
           <div class="who">Expérience</div>
           <div>
             <h3>Stage découverte — Cameroon Airlines Corporation, Yaoundé</h3>
-            <ul>
-              <li>Immersion en compagnie aérienne en environnement opérationnel réel.</li>
-              <li>Observation des procédures techniques au sol, de la coordination équipages / maintenance et des systèmes embarqués avion.</li>
-            </ul>
+            <p>Immersion en compagnie aérienne, en environnement opérationnel réel.</p>
           </div>
         </div>
         <div class="entry">
           <div class="who">Expérience</div>
           <div>
             <h3>Manager & coordination technique — Africa Fly Simulation</h3>
-            <ul>
-              <li>Coordination technique et événementielle d'une communauté internationale de <b>plus de 100 pilotes simulateur</b>.</li>
-            </ul>
+            <p>Coordination technique et événementielle d'une communauté internationale de plus de cent pilotes simulateur.</p>
           </div>
         </div>
       </div>
@@ -682,7 +767,7 @@
 
   <section class="band" id="contact">
     <div class="wrap">
-      <div class="sec-head"><span class="tag">Contact</span><h2>Une alternance à pourvoir ?</h2><span class="fill"></span></div>
+      <div class="sec-head"><span class="tag">Contact</span><h2>Écrivons-nous</h2><span class="fill"></span></div>
       <div class="contact-grid">
         <div>
           <a class="big-link" href="mailto:smakondo@etu.utc.fr"><small>E-mail</small>smakondo@etu.utc.fr</a>
@@ -690,7 +775,7 @@
           <a class="big-link" href="https://github.com/simonvivianmakondo/" target="_blank" rel="noopener"><small>GitHub</small>github.com/simonvivianmakondo</a>
           <a class="big-link" href="https://www.linkedin.com/in/simon-vivian-makondo-59692320a/" target="_blank" rel="noopener"><small>LinkedIn</small>linkedin.com/in/simon-vivian-makondo</a>
           <p class="note" style="margin-top:1.4rem">
-            Alternance 24 mois · dès septembre 2026 · Compiègne et alentours · Permis B
+            Une question technique, un projet, une envie d'échanger sur l'embarqué ou l'aéronautique — écrivez.
           </p>
         </div>
         <form id="contact-form">
