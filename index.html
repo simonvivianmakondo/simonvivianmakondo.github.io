@@ -274,6 +274,8 @@
   .spec div { display: flex; justify-content: space-between; gap: .8rem; padding: .55rem 0; border-bottom: 1px solid var(--rule); }
   .spec dt { font-family: var(--f-display); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); }
   .spec dd { margin: 0; font-family: var(--f-display); font-size: .72rem; text-align: right; color: var(--ink); max-width: 62%; }
+  .spec dd a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+  .spec dd a:hover { border-bottom-color: var(--accent); }
 
   .status { display: inline-flex; align-items: center; gap: .4rem; font-family: var(--f-display); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; }
   .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
@@ -516,6 +518,7 @@
             <div><dt>Cible</dt><dd>STM32H743</dd></div>
             <div><dt>Écrit</dt><dd>C bare-metal</dd></div>
             <div><dt>Cœur</dt><dd>Ordonnanceur préemptif</dd></div>
+            <div><dt>Dépôt</dt><dd><a href="https://github.com/simonvivianmakondo/STM32-Noyau_temps_reel" target="_blank" rel="noopener">STM32-Noyau_temps_reel</a></dd></div>
           </dl>
           <div class="shots">
             <figure class="shot">
@@ -614,6 +617,7 @@
             <div><dt>Entrée</dt><dd>Flux vidéo</dd></div>
             <div><dt>Sorties</dt><dd>Objets, TTC, danger</dd></div>
             <div><dt>Cible</dt><dd>NVIDIA Jetson</dd></div>
+            <div><dt>Dépôt</dt><dd><a href="https://github.com/simonvivianmakondo/AegisDrive" target="_blank" rel="noopener">AegisDrive</a></dd></div>
           </dl>
         </article>
 
