@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Simon Vivian Makondo, etudiant ingenieur en Genie Informatique a l'UTC de Compiegne. Recherche une alternance de 24 mois des septembre 2026 en systemes embarques et temps reel.">
+<meta name="author" content="Simon Vivian Makondo">
+<meta name="theme-color" content="#070B0C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23070B0C%22/%3E%3Crect x=%224%22 y=%226%22 width=%2210%22 height=%226%22 fill=%22%23FF3EA8%22/%3E%3Crect x=%2216%22 y=%2214%22 width=%228%22 height=%226%22 fill=%22%232FC0E8%22/%3E%3Crect x=%226%22 y=%2222%22 width=%2214%22 height=%226%22 fill=%22%2334E08C%22/%3E%3C/svg%3E">
+<title>Simon Vivian Makondo — Génie Informatique, systèmes embarqués & temps réel</title>
+
+<style>
+  :root {
+    /* --- Jour : banc de mesure éclairé --- */
+    --ground:      #E4E7E5;
+    --panel:       #F4F6F4;
+    --panel-2:     #DCE0DD;
+    --ink:         #12181A;
+    --ink-soft:    #4C5658;
+    --ink-faint:   #7C8688;
+    --rule:        #C3C9C5;
+    --accent:      #C1006B;
+    --accent-soft: #C1006B1a;
+    --engaged:     #0F7A4C;
+    --caution:     #9A6608;
+    --data:        #0B6E8C;
+    --glow:        transparent;
+
+    --f-display: ui-monospace, "Cascadia Mono", "SFMono-Regular", "Menlo", "Consolas", monospace;
+    --f-body:    "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+
+    --step--1: clamp(.75rem, .72rem + .15vw, .82rem);
+    --step-0:  clamp(1rem, .96rem + .2vw, 1.08rem);
+    --step-1:  clamp(1.2rem, 1.1rem + .5vw, 1.45rem);
+    --step-2:  clamp(1.5rem, 1.3rem + 1vw, 2.1rem);
+    --step-3:  clamp(2.1rem, 1.6rem + 2.4vw, 3.6rem);
+    --step-4:  clamp(2.4rem, 1.6rem + 3.9vw, 4.9rem);
+
+    --gut: clamp(1.25rem, 4vw, 3.5rem);
+    --maxw: 1180px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      /* --- Nuit : analyseur logique --- */
+      --ground:      #070B0C;
+      --panel:       #0F1517;
+      --panel-2:     #141C1E;
+      --ink:         #DCE6E3;
+      --ink-soft:    #92A19E;
+      --ink-faint:   #5E6D6B;
+      --rule:        #232E30;
+      --accent:      #FF3EA8;
+      --accent-soft: #FF3EA81f;
+      --engaged:     #34E08C;
+      --caution:     #E9A22B;
+      --data:        #2FC0E8;
+      --glow:        #FF3EA833;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #070B0C; --panel: #0F1517; --panel-2: #141C1E;
+    --ink: #DCE6E3; --ink-soft: #92A19E; --ink-faint: #5E6D6B; --rule: #232E30;
+    --accent: #FF3EA8; --accent-soft: #FF3EA81f; --engaged: #34E08C;
+    --caution: #E9A22B; --data: #2FC0E8; --glow: #FF3EA833;
+  }
+  :root[data-theme="light"] {
+    --ground: #E4E7E5; --panel: #F4F6F4; --panel-2: #DCE0DD;
+    --ink: #12181A; --ink-soft: #4C5658; --ink-faint: #7C8688; --rule: #C3C9C5;
+    --accent: #C1006B; --accent-soft: #C1006B1a; --engaged: #0F7A4C;
+    --caution: #9A6608; --data: #0B6E8C; --glow: transparent;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: var(--step-0);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      linear-gradient(to right, var(--rule) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--rule) 1px, transparent 1px);
+    background-size: 64px 64px;
+    opacity: .3;
+    mask-image: radial-gradient(ellipse 90% 55% at 50% 0%, #000 0%, transparent 78%);
+  }
+
+  .wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gut); }
+
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 3px;
+  }
+
+  /* ============ Bandeau d'état ============ */
+  .bar {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in srgb, var(--ground) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .bar-in { display: flex; align-items: center; gap: 1rem; min-height: 52px; }
+  .callsign {
+    font-family: var(--f-display); font-size: var(--step--1);
+    letter-spacing: .16em; text-transform: uppercase;
+    white-space: nowrap; font-weight: 700;
+  }
+  .callsign span { color: var(--accent); }
+
+  .modes { display: flex; gap: .15rem; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+  .modes::-webkit-scrollbar { display: none; }
+  .mode {
+    font-family: var(--f-display); font-size: var(--step--1);
+    letter-spacing: .1em; text-transform: uppercase; text-decoration: none;
+    color: var(--ink-faint); padding: .38rem .6rem;
+    border: 1px solid transparent; white-space: nowrap;
+    transition: color .18s ease;
+  }
+  .mode:hover { color: var(--ink); }
+  .mode[aria-current="true"] { color: var(--engaged); border-color: var(--engaged); }
+  .mode.boxed { animation: box-flash .9s steps(1) 3; }
+  @keyframes box-flash {
+    0%, 49%  { border-color: var(--engaged); }
+    50%, 99% { border-color: transparent; }
+  }
+
+  .lightbtn {
+    font-family: var(--f-display); font-size: var(--step--1);
+    letter-spacing: .1em; text-transform: uppercase;
+    background: transparent; color: var(--ink-soft);
+    border: 1px solid var(--rule); padding: .38rem .55rem;
+    cursor: pointer; white-space: nowrap;
+  }
+  .lightbtn:hover { color: var(--ink); border-color: var(--ink-faint); }
+
+  /* ============ HERO ============ */
+  .hero { position: relative; z-index: 1; padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(2.5rem, 7vw, 5rem); }
+
+  .eyebrow {
+    font-family: var(--f-display); font-size: var(--step--1);
+    letter-spacing: .22em; text-transform: uppercase; color: var(--ink-faint);
+    display: flex; align-items: center; gap: .7rem; margin: 0 0 1.4rem;
+  }
+  .eyebrow::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+
+  h1 {
+    font-family: var(--f-display); font-size: var(--step-4);
+    line-height: .98; letter-spacing: -.045em; font-weight: 700;
+    margin: 0 0 1.3rem; text-wrap: balance; max-width: 20ch;
+  }
+  h1 em { font-style: normal; color: var(--accent); text-shadow: 0 0 24px var(--glow); }
+
+  .lede { font-size: var(--step-1); color: var(--ink-soft); max-width: 54ch; margin: 0; line-height: 1.5; }
+  .lede strong { color: var(--ink); font-weight: 600; }
+
+  .cta-row { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 2rem; }
+  .btn {
+    font-family: var(--f-display); font-size: var(--step--1);
+    letter-spacing: .12em; text-transform: uppercase; text-decoration: none;
+    padding: .75rem 1.15rem; border: 1px solid var(--ink); color: var(--ink);
+    display: inline-flex; align-items: center; gap: .55rem; cursor: pointer;
+    background: transparent;
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
+  }
+  .btn:hover { background: var(--ink); color: var(--ground); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-primary:hover { background: transparent; color: var(--accent); }
+
+  .strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    border: 1px solid var(--rule); border-bottom: 0; margin-top: 2.6rem;
+  }
+  .strip div { border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); padding: .7rem .85rem; }
+  .strip div:last-child { border-right: 0; }
+  .strip dt {
+    font-family: var(--f-display); font-size: .68rem; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--ink-faint); margin: 0 0 .25rem;
+  }
+  .strip dd {
+    margin: 0; font-family: var(--f-display); font-size: var(--step-0);
+    color: var(--data); font-variant-numeric: tabular-nums;
+  }
+
+  /* Chronogramme */
+  .scope { margin-top: clamp(2.2rem, 5vw, 3.4rem); border: 1px solid var(--rule); background: var(--panel); }
+  .scope-head {
+    display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    padding: .6rem .9rem; border-bottom: 1px solid var(--rule);
+    font-family: var(--f-display); font-size: .68rem; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--ink-faint);
+  }
+  .scope canvas { display: block; width: 100%; height: auto; }
+  .scope-foot {
+    padding: .6rem .9rem; border-top: 1px solid var(--rule);
+    font-family: var(--f-display); font-size: .68rem; letter-spacing: .1em;
+    color: var(--ink-faint); display: flex; gap: 1.2rem; flex-wrap: wrap;
+  }
+  .scope-foot b { font-weight: 700; }
+
+  /* ============ SECTIONS ============ */
+  section { position: relative; z-index: 1; }
+  .band { padding-block: clamp(3rem, 8vw, 6rem); border-top: 1px solid var(--rule); }
+
+  .sec-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: clamp(1.8rem, 4vw, 3rem); flex-wrap: wrap; }
+  .sec-head h2 { font-family: var(--f-display); font-size: var(--step-2); letter-spacing: -.03em; font-weight: 700; margin: 0; text-wrap: balance; }
+  .sec-head .tag { font-family: var(--f-display); font-size: var(--step--1); letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+  .sec-head .fill { flex: 1; height: 1px; background: var(--rule); min-width: 40px; }
+
+  .two { display: grid; gap: clamp(1.5rem, 4vw, 3.5rem); grid-template-columns: 1fr; }
+  @media (min-width: 820px) { .two { grid-template-columns: 1.3fr .7fr; } }
+  .prose p { max-width: 65ch; color: var(--ink-soft); }
+  .prose p:first-child { margin-top: 0; }
+  .prose strong { color: var(--ink); font-weight: 600; }
+
+  .facts { border-top: 1px solid var(--rule); margin: 0; }
+  .facts div { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--rule); }
+  .facts dt { font-family: var(--f-display); font-size: var(--step--1); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); }
+  .facts dd { margin: 0; font-family: var(--f-display); font-size: var(--step--1); text-align: right; color: var(--ink); }
+
+  /* ============ COMPÉTENCES ============ */
+  .panels { display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .panels { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .panels { grid-template-columns: repeat(4, 1fr); } }
+  .panels > article { background: var(--panel); padding: 1.4rem 1.3rem; }
+  .panels h3 { font-family: var(--f-display); font-size: var(--step--1); letter-spacing: .16em; text-transform: uppercase; margin: 0 0 1rem; color: var(--engaged); }
+  .panels ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .45rem; }
+  .panels li { font-size: var(--step--1); color: var(--ink-soft); display: flex; gap: .55rem; align-items: baseline; }
+  .panels li::before { content: "▸"; color: var(--ink-faint); font-size: .7em; }
+
+  /* ============ PROJETS ============ */
+  .jobs { display: flex; flex-direction: column; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  .job { background: var(--panel); display: grid; gap: 1.2rem 2.2rem; grid-template-columns: 1fr; padding: clamp(1.4rem, 3vw, 2.2rem); transition: background .2s ease; }
+  .job:hover { background: var(--panel-2); }
+  @media (min-width: 860px) { .job { grid-template-columns: minmax(0,1.55fr) minmax(0,1fr); } }
+
+  .job-head { display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; margin-bottom: .7rem; }
+  .job h3 { font-family: var(--f-display); font-size: var(--step-1); letter-spacing: -.02em; margin: 0; font-weight: 700; }
+  .job .kind { font-family: var(--f-display); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-faint); }
+  .job p { margin: 0 0 1rem; color: var(--ink-soft); max-width: 62ch; }
+  .job ul { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: .4rem; }
+  .job li { font-size: var(--step--1); color: var(--ink-soft); }
+  .job li b { color: var(--ink); font-weight: 600; }
+
+  .spec { border-top: 1px solid var(--rule); align-self: start; margin: 0; }
+  .spec div { display: flex; justify-content: space-between; gap: .8rem; padding: .55rem 0; border-bottom: 1px solid var(--rule); }
+  .spec dt { font-family: var(--f-display); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); }
+  .spec dd { margin: 0; font-family: var(--f-display); font-size: .72rem; text-align: right; color: var(--ink); max-width: 62%; }
+
+  .status { display: inline-flex; align-items: center; gap: .4rem; font-family: var(--f-display); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; }
+  .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .s-live { color: var(--engaged); }
+  .s-wip  { color: var(--caution); }
+  .s-done { color: var(--data); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: 1rem; }
+  .chip { font-family: var(--f-display); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); border: 1px solid var(--rule); padding: .25rem .5rem; }
+
+  /* ============ PARCOURS ============ */
+  .entries { display: flex; flex-direction: column; }
+  .entry {
+    display: grid; grid-template-columns: 1fr; gap: .5rem 2rem;
+    padding-block: 1.4rem; border-top: 1px solid var(--rule);
+  }
+  .entry:first-child { border-top: 0; padding-top: 0; }
+  @media (min-width: 760px) { .entry { grid-template-columns: 15rem 1fr; } }
+  .entry .who { font-family: var(--f-display); font-size: var(--step--1); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); }
+  .entry h3 { font-family: var(--f-display); font-size: var(--step-0); margin: 0 0 .5rem; font-weight: 700; letter-spacing: -.01em; }
+  .entry p { margin: 0; color: var(--ink-soft); max-width: 65ch; font-size: var(--step--1); }
+  .entry ul { margin: .4rem 0 0; padding-left: 1.1rem; color: var(--ink-soft); font-size: var(--step--1); display: flex; flex-direction: column; gap: .3rem; }
+  .entry b { color: var(--ink); font-weight: 600; }
+
+  /* ============ CONTACT ============ */
+  .contact-grid { display: grid; gap: clamp(1.5rem, 4vw, 3rem); grid-template-columns: 1fr; }
+  @media (min-width: 820px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+  .big-link {
+    font-family: var(--f-display); font-size: var(--step-1); letter-spacing: -.02em;
+    text-decoration: none; color: var(--ink); display: block; word-break: break-word;
+    border-bottom: 1px solid var(--rule); padding-block: .9rem;
+    transition: color .18s ease, border-color .18s ease, padding-left .18s ease;
+  }
+  .big-link:hover { color: var(--accent); border-color: var(--accent); padding-left: .5rem; }
+  .big-link small { display: block; font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: .3rem; }
+
+  form { display: flex; flex-direction: column; gap: .9rem; }
+  label { font-family: var(--f-display); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-faint); display: block; margin-bottom: .35rem; }
+  input, textarea {
+    width: 100%; background: var(--panel); color: var(--ink);
+    border: 1px solid var(--rule); padding: .7rem .8rem;
+    font-family: var(--f-body); font-size: var(--step-0);
+  }
+  textarea { min-height: 120px; resize: vertical; }
+  input:hover, textarea:hover { border-color: var(--ink-faint); }
+  .note { font-family: var(--f-display); font-size: .68rem; letter-spacing: .1em; color: var(--ink-faint); }
+
+  footer { border-top: 1px solid var(--rule); padding-block: 2rem; position: relative; z-index: 1; }
+  .foot-in { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-family: var(--f-display); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); }
+
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <div class="callsign">S<span>·</span>Makondo</div>
+    <nav class="modes" aria-label="Sections">
+      <a class="mode" href="#profil">Profil</a>
+      <a class="mode" href="#competences">Compétences</a>
+      <a class="mode" href="#projets">Projets</a>
+      <a class="mode" href="#parcours">Parcours</a>
+      <a class="mode" href="#contact">Contact</a>
+    </nav>
+    <button class="lightbtn" id="lights" type="button" aria-pressed="false">Éclairage</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" id="top">
+    <p class="eyebrow">Simon Vivian Makondo — Compiègne</p>
+    <h1>Je travaille là où le logiciel touche <em>le matériel</em>.</h1>
+    <p class="lede">
+      Étudiant ingénieur en <strong>Génie Informatique à l'UTC</strong>.
+      Je cherche une <strong>alternance de 24 mois dès septembre 2026</strong> en systèmes
+      embarqués et temps réel : programmation bas niveau en C bare-metal, assembleur ARM,
+      noyaux et RTOS, VHDL et FPGA.
+    </p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#projets">Voir les projets</a>
+      <a class="btn" href="mailto:smakondo@etu.utc.fr">Me contacter</a>
+      <a class="btn" href="cv-simon-makondo.pdf" download>Télécharger le CV</a>
+      <a class="btn" href="https://github.com/simonvivianmakondo/" target="_blank" rel="noopener">GitHub</a>
+    </div>
+
+    <dl class="strip">
+      <div><dt>Recherche</dt><dd>Alternance 24 mois</dd></div>
+      <div><dt>Début</dt><dd>Sept. 2026</dd></div>
+      <div><dt>Domaine</dt><dd>Embarqué / temps réel</dd></div>
+      <div><dt>Mobilité</dt><dd>Permis B</dd></div>
+    </dl>
+
+    <figure class="scope" style="margin:0">
+      <figcaption class="scope-head">
+        <span>Ordonnancement préemptif à priorités fixes</span>
+        <span>3 tâches périodiques · tick 1 ms</span>
+      </figcaption>
+      <canvas id="sched" width="1200" height="360" role="img"
+        aria-label="Chronogramme d'ordonnancement : trois tâches périodiques T1, T2 et T3 s'exécutent et se préemptent selon leurs priorités, avec les instants d'activation marqués par des flèches."></canvas>
+      <div class="scope-foot">
+        <span><b style="color:var(--accent)">■</b> T1 &nbsp;P=4 &nbsp;C=1</span>
+        <span><b style="color:var(--data)">■</b> T2 &nbsp;P=6 &nbsp;C=2</span>
+        <span><b style="color:var(--engaged)">■</b> T3 &nbsp;P=11 &nbsp;C=3</span>
+        <span>↑ activation &nbsp;· &nbsp;▮ préemption</span>
+      </div>
+    </figure>
+  </section>
+
+  <section class="band" id="profil">
+    <div class="wrap">
+      <div class="sec-head"><span class="tag">Profil</span><h2>Comprendre la machine jusqu'en bas</h2><span class="fill"></span></div>
+      <div class="two">
+        <div class="prose">
+          <p>
+            Ce qui m'intéresse, c'est la couche que la plupart des programmes ne voient jamais :
+            le registre qu'on écrit à la main, l'interruption qu'il faut servir en quelques
+            microsecondes, le changement de contexte qu'on code soi-même parce qu'aucune
+            bibliothèque ne le fera à notre place.
+          </p>
+          <p>
+            À l'UTC, cette curiosité a trouvé son cadre : <strong>systèmes temps réel et développement
+            embarqué</strong>, structure d'un calculateur, traitement du signal, compilation et langages
+            formels, algorithmique et bases de données. Mes projets prolongent les cours plutôt
+            qu'ils ne les illustrent — un mini-noyau préemptif écrit en bare-metal, une application
+            Xenomai où j'ai reproduit l'inversion de priorité du <strong>Mars Pathfinder</strong>, une chaîne
+            de traitement de signal capteur.
+          </p>
+          <p>
+            Je travaille par petits pas vérifiés : on avance d'un cran, on mesure, on relit, puis
+            on continue. En temps réel c'est moins une méthode qu'une nécessité —
+            <strong>ce qui n'est pas mesuré n'est pas garanti.</strong>
+          </p>
+        </div>
+        <dl class="facts">
+          <div><dt>Formation</dt><dd>Ingénieur GI · UTC</dd></div>
+          <div><dt>Base</dt><dd>Compiègne (60)</dd></div>
+          <div><dt>Cible</dt><dd>Embarqué, temps réel</dd></div>
+          <div><dt>Langues</dt><dd>FR natif · EN B2 · PT A1</dd></div>
+          <div><dt>Contact</dt><dd>06 16 91 57 82</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="competences">
+    <div class="wrap">
+      <div class="sec-head"><span class="tag">Compétences</span><h2>Ce que je sais mettre en œuvre</h2><span class="fill"></span></div>
+      <div class="panels">
+        <article>
+          <h3>Embarqué & temps réel</h3>
+          <ul>
+            <li>STM32 / Cortex-M7</li>
+            <li>Programmation bare-metal</li>
+            <li>RTOS, ordonnancement</li>
+            <li>Linux embarqué : Yocto, Xenomai</li>
+            <li>VHDL / FPGA</li>
+            <li>Assembleur ARM & x86-64</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Programmation</h3>
+          <ul>
+            <li>C</li>
+            <li>Python</li>
+            <li>Java</li>
+            <li>C# / .NET</li>
+            <li>MATLAB, Scilab</li>
+            <li>Shell / Bash</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Acquisition & traitement</h3>
+          <ul>
+            <li>Échantillonnage, filtrage</li>
+            <li>Analyse spectrale (Fourier)</li>
+            <li>Transformée en Z, systèmes LTI</li>
+            <li>Données capteur, détection</li>
+            <li>SQL : PostgreSQL, MySQL</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Outils & méthodes</h3>
+          <ul>
+            <li>Git / GitHub</li>
+            <li>Linux</li>
+            <li>QEMU, Renode, GDB</li>
+            <li>Eclipse CDT, VS Code, Rider</li>
+            <li>Rigueur, autonomie, synthèse</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="projets">
+    <div class="wrap">
+      <div class="sec-head"><span class="tag">Projets</span><h2>Universitaires & personnels</h2><span class="fill"></span></div>
+
+      <div class="jobs">
+
+        <article class="job reveal">
+          <div>
+            <div class="job-head">
+              <h3>Mini-noyau temps réel ARM</h3>
+              <span class="kind">Bare-metal · STM32H743</span>
+              <span class="status s-done">Terminé</span>
+            </div>
+            <p>
+              Un noyau temps réel préemptif écrit intégralement en C bare-metal sur Cortex-M7 :
+              pas de HAL, pas de RTOS existant — l'ordonnanceur, les primitives de synchronisation
+              et le changement de contexte sont écrits à la main.
+            </p>
+            <ul>
+              <li><b>Ordonnanceur à priorités fixes</b>, sémaphores et mutex à <b>héritage de priorité</b>.</li>
+              <li>Gestion des interruptions et <b>changement de contexte</b> au niveau registre.</li>
+              <li>Débogage bas niveau sous QEMU et GDB, intégré dans Eclipse CDT.</li>
+            </ul>
+            <div class="chips"><span class="chip">C</span><span class="chip">Cortex-M7</span><span class="chip">RTOS</span><span class="chip">GDB</span><span class="chip">QEMU</span></div>
+          </div>
+          <dl class="spec">
+            <div><dt>Cadre</dt><dd>Universitaire</dd></div>
+            <div><dt>Cible</dt><dd>STM32H743</dd></div>
+            <div><dt>Écrit</dt><dd>C bare-metal</dd></div>
+            <div><dt>Cœur</dt><dd>Ordonnanceur préemptif</dd></div>
+          </dl>
+        </article>
+
+        <article class="job reveal">
+          <div>
+            <div class="job-head">
+              <h3>Application temps réel Linux — Xenomai</h3>
+              <span class="kind">Co-noyau · Yocto</span>
+              <span class="status s-done">Terminé</span>
+            </div>
+            <p>
+              Application temps réel dur sur Linux Xenomai (API Alchemy), déployée sur une image
+              embarquée générée avec Yocto. L'objectif n'était pas de faire tourner des tâches,
+              mais de prouver qu'elles tiennent leurs échéances.
+            </p>
+            <ul>
+              <li>Tâches périodiques temps réel dur, synchronisation inter-tâches par sémaphores.</li>
+              <li><b>Mesure et analyse de latence sous charge CPU</b> — le résultat, c'est la métrique.</li>
+              <li>Reproduction du problème d'<b>inversion de priorité du Mars Pathfinder</b> (NASA), puis correction par héritage de priorité.</li>
+            </ul>
+            <div class="chips"><span class="chip">Xenomai</span><span class="chip">Yocto</span><span class="chip">Linux</span><span class="chip">C</span><span class="chip">Latence</span></div>
+          </div>
+          <dl class="spec">
+            <div><dt>Cadre</dt><dd>Universitaire</dd></div>
+            <div><dt>Noyau</dt><dd>Xenomai (Alchemy)</dd></div>
+            <div><dt>Image</dt><dd>Yocto</dd></div>
+            <div><dt>Livrable</dt><dd>Analyse de latence</dd></div>
+          </dl>
+        </article>
+
+        <article class="job reveal">
+          <div>
+            <div class="job-head">
+              <h3>Industrial Edge Monitoring Platform</h3>
+              <span class="kind">Passerelle OT/IT</span>
+              <span class="status s-wip">En cours</span>
+            </div>
+            <p>
+              Une passerelle edge qui fait dialoguer l'atelier et le système d'information :
+              elle parle aux automates avec leurs protocoles, normalise les données, détecte les
+              anomalies et les expose à un tableau de bord.
+            </p>
+            <ul>
+              <li>Passerelle en <b>C# / .NET 8</b> : Modbus TCP, OPC UA, MQTT (Mosquitto).</li>
+              <li>Microservice de traitement et <b>détection d'anomalies</b>, PostgreSQL via Entity Framework Core.</li>
+              <li>API REST ASP.NET Core, dashboard React, déploiement Docker Compose.</li>
+            </ul>
+            <div class="chips"><span class="chip">C# / .NET 8</span><span class="chip">OPC UA</span><span class="chip">Modbus</span><span class="chip">MQTT</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span></div>
+          </div>
+          <dl class="spec">
+            <div><dt>Cadre</dt><dd>Personnel</dd></div>
+            <div><dt>Entrées</dt><dd>Automates industriels</dd></div>
+            <div><dt>Stockage</dt><dd>PostgreSQL / EF Core</dd></div>
+            <div><dt>Sortie</dt><dd>API + dashboard</dd></div>
+          </dl>
+        </article>
+
+        <article class="job reveal">
+          <div>
+            <div class="job-head">
+              <h3>AegisDrive</h3>
+              <span class="kind">Perception embarquée</span>
+              <span class="status s-wip">En cours</span>
+            </div>
+            <p>
+              Perception de scène routière pour cible embarquée : une vidéo entre, une lecture de
+              la scène sort — détection, suivi, temps avant collision, niveau de danger.
+              Conçu pour tourner sur un module Jetson, avec les contraintes de ressources posées dès le départ.
+            </p>
+            <ul>
+              <li>Chaîne complète vidéo → détection → suivi → <b>TTC</b> → niveau de danger.</li>
+              <li><b>Règle non négociable : le système observe, il ne conduit jamais.</b> Aucune sortie n'est reliée à une commande du véhicule.</li>
+              <li>Traitement image temps réel en Python / OpenCV, détection par YOLO.</li>
+            </ul>
+            <div class="chips"><span class="chip">Python</span><span class="chip">OpenCV</span><span class="chip">YOLO</span><span class="chip">Jetson</span></div>
+          </div>
+          <dl class="spec">
+            <div><dt>Cadre</dt><dd>Personnel</dd></div>
+            <div><dt>Entrée</dt><dd>Flux vidéo</dd></div>
+            <div><dt>Sorties</dt><dd>Objets, TTC, danger</dd></div>
+            <div><dt>Cible</dt><dd>NVIDIA Jetson</dd></div>
+          </dl>
+        </article>
+
+        <article class="job reveal">
+          <div>
+            <div class="job-head">
+              <h3>Chaîne de traitement de données capteur</h3>
+              <span class="kind">Signal numérique · MATLAB</span>
+              <span class="status s-done">Terminé</span>
+            </div>
+            <p>
+              Traitement de signaux issus de capteurs, de l'échantillonnage jusqu'à la mesure
+              exploitable : détecter un écho sonar dans du bruit et en déduire une distance.
+            </p>
+            <ul>
+              <li>Échantillonnage, <b>TFD et analyse spectrale</b>, transformée en Z, systèmes LTI.</li>
+              <li><b>Détection d'écho sonar</b> et estimation de distance par autocorrélation.</li>
+              <li>Filtrage du bruit et validation des résultats sur signaux réels.</li>
+            </ul>
+            <div class="chips"><span class="chip">MATLAB</span><span class="chip">Fourier</span><span class="chip">Filtrage</span><span class="chip">Capteurs</span></div>
+          </div>
+          <dl class="spec">
+            <div><dt>Cadre</dt><dd>Universitaire</dd></div>
+            <div><dt>Entrée</dt><dd>Signal capteur bruité</dd></div>
+            <div><dt>Méthode</dt><dd>Autocorrélation</dd></div>
+            <div><dt>Sortie</dt><dd>Distance estimée</dd></div>
+          </dl>
+        </article>
+
+        <article class="job reveal">
+          <div>
+            <div class="job-head">
+              <h3>Calcul d'itinéraire — Dijkstra</h3>
+              <span class="kind">Application desktop Qt</span>
+              <span class="status s-done">Terminé</span>
+            </div>
+            <p>
+              Application desktop qui calcule le plus court chemin entre des villes : l'occasion de
+              construire soi-même le graphe pondéré et l'algorithme, plutôt que d'appeler une bibliothèque.
+            </p>
+            <ul>
+              <li>Modélisation du <b>graphe pondéré</b> en listes d'adjacence.</li>
+              <li>Implémentation de l'algorithme de <b>Dijkstra</b> et de la recherche associée.</li>
+              <li>Interface desktop Qt pour saisir le trajet et visualiser le résultat.</li>
+            </ul>
+            <div class="chips"><span class="chip">Qt</span><span class="chip">Graphes</span><span class="chip">Algorithmique</span></div>
+          </div>
+          <dl class="spec">
+            <div><dt>Cadre</dt><dd>Personnel</dd></div>
+            <div><dt>Structure</dt><dd>Listes d'adjacence</dd></div>
+            <div><dt>Algorithme</dt><dd>Dijkstra</dd></div>
+            <div><dt>Interface</dt><dd>Desktop Qt</dd></div>
+          </dl>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="parcours">
+    <div class="wrap">
+      <div class="sec-head"><span class="tag">Parcours</span><h2>Formation & expériences</h2><span class="fill"></span></div>
+
+      <div class="entries" style="margin-bottom:clamp(2rem,5vw,3.5rem)">
+        <div class="entry">
+          <div class="who">Formation</div>
+          <div>
+            <h3>Diplôme d'ingénieur en Génie Informatique — UTC, Compiègne</h3>
+            <p>
+              Formation d'ingénieur généraliste. Enseignements suivis : <b>systèmes temps réel et
+              développement embarqué</b>, structure d'un calculateur, traitement du signal,
+              algorithmique et structures de données, compilation et langages formels,
+              bases de données, maîtrise des systèmes informatiques.
+            </p>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="who">Formation</div>
+          <div>
+            <h3>Classes préparatoires MPSI — Institut Universitaire PrépaVogt</h3>
+            <p>
+              <b>Mathématiques :</b> analyse, algèbre. <b>Physique :</b> électrocinétique,
+              électromagnétisme, mécanique des fluides, thermodynamique.
+              <b>Programmation :</b> langage C.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="entries">
+        <div class="entry">
+          <div class="who">Expérience</div>
+          <div>
+            <h3>Stage découverte — Cameroon Airlines Corporation, Yaoundé</h3>
+            <ul>
+              <li>Immersion en compagnie aérienne en environnement opérationnel réel.</li>
+              <li>Observation des procédures techniques au sol, de la coordination équipages / maintenance et des systèmes embarqués avion.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="who">Expérience</div>
+          <div>
+            <h3>Manager & coordination technique — Africa Fly Simulation</h3>
+            <ul>
+              <li>Coordination technique et événementielle d'une communauté internationale de <b>plus de 100 pilotes simulateur</b>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="contact">
+    <div class="wrap">
+      <div class="sec-head"><span class="tag">Contact</span><h2>Une alternance à pourvoir ?</h2><span class="fill"></span></div>
+      <div class="contact-grid">
+        <div>
+          <a class="big-link" href="mailto:smakondo@etu.utc.fr"><small>E-mail</small>smakondo@etu.utc.fr</a>
+          <a class="big-link" href="tel:+33616915782"><small>Téléphone</small>06 16 91 57 82</a>
+          <a class="big-link" href="https://github.com/simonvivianmakondo/" target="_blank" rel="noopener"><small>GitHub</small>github.com/simonvivianmakondo</a>
+          <a class="big-link" href="https://www.linkedin.com/in/simon-vivian-makondo-59692320a/" target="_blank" rel="noopener"><small>LinkedIn</small>linkedin.com/in/simon-vivian-makondo</a>
+          <p class="note" style="margin-top:1.4rem">
+            Alternance 24 mois · dès septembre 2026 · Compiègne et alentours · Permis B
+          </p>
+        </div>
+        <form id="contact-form">
+          <div>
+            <label for="nom">Nom</label>
+            <input id="nom" name="nom" type="text" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="mail">E-mail</label>
+            <input id="mail" name="mail" type="email" autocomplete="email" required>
+          </div>
+          <div>
+            <label for="msg">Message</label>
+            <textarea id="msg" name="msg" required></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit" style="align-self:flex-start;font-family:var(--f-display)">Envoyer</button>
+          <p class="note" id="form-note">Le formulaire ouvre votre messagerie — aucun message n'est stocké ici.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>© 2026 Simon Vivian Makondo</span>
+    <span>Construit à la main — HTML, CSS, Canvas</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var root = document.documentElement;
+
+  /* ---------- Éclairage jour / nuit ---------- */
+  var btn = document.getElementById("lights");
+  function isDark() {
+    var set = root.getAttribute("data-theme");
+    if (set) return set === "dark";
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function syncBtn() {
+    btn.setAttribute("aria-pressed", isDark() ? "true" : "false");
+    btn.textContent = isDark() ? "Jour" : "Nuit";
+  }
+  btn.addEventListener("click", function () {
+    root.setAttribute("data-theme", isDark() ? "light" : "dark");
+    syncBtn();
+    draw();
+  });
+  syncBtn();
+
+  /* ---------- Bandeau : encadrement de la section active ---------- */
+  var modes = Array.prototype.slice.call(document.querySelectorAll(".mode"));
+  var targets = modes.map(function (m) { return document.querySelector(m.getAttribute("href")); });
+  var activeIdx = -1;
+
+  function setActive(i) {
+    if (i === activeIdx) return;
+    activeIdx = i;
+    modes.forEach(function (m, k) {
+      if (k === i) {
+        m.setAttribute("aria-current", "true");
+        m.classList.remove("boxed");
+        void m.offsetWidth;
+        m.classList.add("boxed");
+      } else {
+        m.removeAttribute("aria-current");
+        m.classList.remove("boxed");
+      }
+    });
+  }
+
+  var secObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        var i = targets.indexOf(e.target);
+        if (i > -1) setActive(i);
+      }
+    });
+  }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+  targets.forEach(function (t) { if (t) secObs.observe(t); });
+
+  /* ---------- Révélation au défilement (avec filet de sécurité) ---------- */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  var revObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("in"); revObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(function (el) { revObs.observe(el); });
+  setTimeout(function () { reveals.forEach(function (el) { el.classList.add("in"); }); }, 4000);
+
+  /* ---------- Formulaire → messagerie ---------- */
+  var form = document.getElementById("contact-form");
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var nom = document.getElementById("nom").value;
+    var mail = document.getElementById("mail").value;
+    var msg = document.getElementById("msg").value;
+    window.location.href = "mailto:smakondo@etu.utc.fr"
+      + "?subject=" + encodeURIComponent("Contact portfolio — " + nom)
+      + "&body=" + encodeURIComponent(msg + "\n\n— " + nom + " (" + mail + ")");
+    document.getElementById("form-note").textContent = "Votre messagerie devrait s'ouvrir avec le message pré-rempli.";
+  });
+
+  /* ---------- Chronogramme d'ordonnancement ---------- */
+  var cv = document.getElementById("sched");
+  var ctx = cv.getContext("2d");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var TASKS = [
+    { name: "T1", period: 4,  cost: 1, color: "--accent"  },
+    { name: "T2", period: 6,  cost: 2, color: "--data"    },
+    { name: "T3", period: 11, cost: 3, color: "--engaged" }
+  ];
+  var HORIZON = 264;   /* hyperpériode 132, doublée pour boucler proprement */
+
+  /* Simulation : priorités fixes, la plus courte période est la plus prioritaire. */
+  var timeline = (function () {
+    var rem = TASKS.map(function () { return 0; });
+    var out = [];
+    for (var t = 0; t < HORIZON; t++) {
+      TASKS.forEach(function (task, i) {
+        if (t % task.period === 0) rem[i] += task.cost;
+      });
+      var chosen = -1;
+      for (var i = 0; i < TASKS.length; i++) {
+        if (rem[i] > 0) { chosen = i; break; }
+      }
+      if (chosen > -1) rem[chosen]--;
+      out.push(chosen);
+    }
+    return out;
+  })();
+
+  var offset = 0;
+
+  function css(name) { return getComputedStyle(root).getPropertyValue(name).trim(); }
+
+  function draw() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = cv.clientWidth || 900;
+    var H = Math.max(230, Math.min(320, W * 0.32));
+    cv.width = W * dpr;
+    cv.height = H * dpr;
+    cv.style.height = H + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    var rule = css("--rule"), faint = css("--ink-faint"), soft = css("--ink-soft");
+    var padL = Math.max(46, W * 0.055), padR = 14, padT = 22, padB = 34;
+    var plotW = W - padL - padR;
+    var visible = W < 620 ? 22 : 34;
+    var tickW = plotW / visible;
+    var rowH = (H - padT - padB) / TASKS.length;
+    var barH = Math.min(22, rowH * 0.5);
+
+    ctx.font = "600 11px " + "ui-monospace, monospace";
+    ctx.textBaseline = "middle";
+
+    /* lignes de tâche + libellés */
+    TASKS.forEach(function (task, i) {
+      var y = padT + rowH * i + rowH / 2;
+      ctx.strokeStyle = rule;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padL, y + barH / 2);
+      ctx.lineTo(W - padR, y + barH / 2);
+      ctx.stroke();
+
+      ctx.fillStyle = faint;
+      ctx.textAlign = "right";
+      ctx.fillText(task.name, padL - 10, y);
+    });
+
+    /* graduations */
+    var start = Math.floor(offset);
+    var frac = offset - start;
+    ctx.textAlign = "center";
+    for (var k = 0; k <= visible; k++) {
+      var t = start + k;
+      var x = padL + (k - frac) * tickW;
+      if (x < padL - 1 || x > W - padR + 1) continue;
+      var major = t % 4 === 0;
+      ctx.strokeStyle = rule;
+      ctx.beginPath();
+      ctx.moveTo(x, H - padB + 2);
+      ctx.lineTo(x, H - padB + (major ? 8 : 4));
+      ctx.stroke();
+      if (major) {
+        ctx.fillStyle = faint;
+        ctx.fillText(String(t), x, H - padB + 18);
+      }
+    }
+
+    /* blocs d'exécution */
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(padL, 0, plotW, H);
+    ctx.clip();
+
+    for (var k2 = -1; k2 <= visible + 1; k2++) {
+      var tt = start + k2;
+      if (tt < 0) continue;
+      var idx = timeline[tt % HORIZON];
+      if (idx < 0) continue;
+      var task = TASKS[idx];
+      var x0 = padL + (k2 - frac) * tickW;
+      var y0 = padT + rowH * idx + rowH / 2 - barH / 2;
+      ctx.fillStyle = css(task.color);
+      ctx.fillRect(x0 + 1, y0, tickW - 2, barH);
+
+      /* marque de préemption : la tâche reprend après avoir été interrompue */
+      var prev = tt > 0 ? timeline[(tt - 1) % HORIZON] : -1;
+      if (prev !== idx && prev > -1 && prev < idx) {
+        ctx.fillStyle = css("--caution");
+        ctx.fillRect(x0 + 1, y0, 3, barH);
+      }
+    }
+
+    /* flèches d'activation */
+    TASKS.forEach(function (task, i) {
+      var y = padT + rowH * i + rowH / 2 + barH / 2;
+      for (var k3 = -1; k3 <= visible + 1; k3++) {
+        var tt2 = start + k3;
+        if (tt2 < 0 || tt2 % task.period !== 0) continue;
+        var x = padL + (k3 - frac) * tickW;
+        ctx.strokeStyle = soft;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(x, y + 12);
+        ctx.lineTo(x, y - barH - 8);
+        ctx.stroke();
+        ctx.fillStyle = soft;
+        ctx.beginPath();
+        ctx.moveTo(x, y - barH - 12);
+        ctx.lineTo(x - 3.5, y - barH - 5);
+        ctx.lineTo(x + 3.5, y - barH - 5);
+        ctx.closePath();
+        ctx.fill();
+      }
+    });
+    ctx.restore();
+
+    /* axe du temps */
+    ctx.strokeStyle = rule;
+    ctx.beginPath();
+    ctx.moveTo(padL, H - padB + 2);
+    ctx.lineTo(W - padR, H - padB + 2);
+    ctx.stroke();
+  }
+
+  function loop() {
+    offset = (offset + 0.02) % HORIZON;
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  new ResizeObserver(function () { draw(); }).observe(cv);
+  draw();
+  if (!reduced) requestAnimationFrame(loop);
+})();
+</script>
+
+</body>
+</html>
